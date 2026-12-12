@@ -1,0 +1,4 @@
+3 hours - Kubernetes
+2 hours - Docker
+2 hour - English 
+3 hours - coding
