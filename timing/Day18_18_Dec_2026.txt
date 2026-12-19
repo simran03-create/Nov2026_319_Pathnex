@@ -1,0 +1,4 @@
+3 hours - argo cd
+3 hours - coding
+2 hours - english
+1 hour - terraform
