@@ -1,0 +1,3 @@
+2 hours - ELK Stack
+3 hours - kubernetes
+3 hours - english
