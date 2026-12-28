@@ -1,0 +1,41 @@
+- name: Setup VPC Peering Between Accounts
+  hosts: localhost
+  tasks:
+    - name: Create VPC peering connection
+      command: aws ec2 create-vpc-peering-connection --vpc-id vpc-86431908 --peer-vpc-id vpc-45876389
+* Terraform — VPC Peering and Route Tables
+resource "aws_vpc_peering_connection" "practice_peering" {
+  vpc_id      = aws_vpc.practice_vpc.id
+  peer_vpc_id = aws_vpc.peer_vpc.id
+}
+
+resource "aws_route" "peactice_route" {
+  route_table_id         = aws_route_table.practice_rt.id
+  destination_cidr_block = "10.0.0.0/16"
+  vpc_peering_connection_id = aws_vpc_peering_connection.practice_peering.id
+}
+* Kubernetes — Multi-Cluster VPC Peering and Network Policy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: practice-vpc-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: practice-app
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: practice-db
+
+
+
+* Docker
+# Docker Save, Load & Backup
+docker save -o practice-nginx.tar practice-nginx
+
+docker load -i practice-nginx.tar
+
+# Bash
+docker run --rm -v practice-volume:/data -v $(pwd):/backup ubuntu tar czf /backup practice-backup.tar.gz /data
