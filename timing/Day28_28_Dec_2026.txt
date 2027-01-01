@@ -1,0 +1,4 @@
+2 hours - kafka
+2 hours - english
+3 hours - coding
+3 hours - terraform
